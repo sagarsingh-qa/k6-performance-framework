@@ -1,0 +1,14 @@
+node_modules/
+reports/
+results/
+logs/
+*.log
+*.csv
+*.tmp
+.vscode/
+.idea/
+dist/
+coverage/
+.env
+html-report/
+summary-report/

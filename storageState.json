@@ -1,0 +1,132 @@
+{
+  "cookies": [
+    {
+      "name": "userEmail",
+      "value": "ppalle%40alncorp.com",
+      "domain": "edockets.qa.alncorp.com",
+      "path": "/",
+      "expires": 1781067271,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "userIdentity",
+      "value": "ALN",
+      "domain": "edockets.qa.alncorp.com",
+      "path": "/",
+      "expires": 1781067271,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "UserName",
+      "value": "ppalle%40alncorp.com",
+      "domain": "identity.qa.alncorp.com",
+      "path": "/",
+      "expires": 1781067274.677058,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "Referrer-Policy",
+      "value": "no-referrer",
+      "domain": "identity.qa.alncorp.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": ".AspNetCore.Antiforgery.26ty4mDMkHY",
+      "value": "CfDJ8D8GYMgR31VAjEk_P2Zy_lps3SZ90wa6j1AeETXJRhmuR_KUb61_j63ZgX32bS-R3MnAivrtRVvQLDIcYTaDyEhvRN2s9h107ImIONWg9fDLO5nmRZELZ5SGD9argbcWBHnupMCvJccikcpBn_uWLzc",
+      "domain": "identity.qa.alncorp.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Strict"
+    },
+    {
+      "name": ".AspNetCore.Session",
+      "value": "CfDJ8D8GYMgR31VAjEk%2FP2Zy%2Flo3empugabkkBomfYxFBqogkjvPZue6REQe0PXlE41LSKl4qaifAiWiqnqs4CvnpAlXHF3DobZzpZVByFMo9Ukav7pfZl%2Bs9YdgfJNXwlf95qAatkudkWgl1REuUizYRfXgpWhzdRcgrnEgVOb3Pj7%2B",
+      "domain": "identity.qa.alncorp.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "idsrv.session",
+      "value": "8e3dd9a16389fac513374ddd38f01f5e",
+      "domain": "identity.qa.alncorp.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": ".AspNetCore.Identity.Application",
+      "value": "CfDJ8D8GYMgR31VAjEk_P2Zy_lpoVNIolvnRWzxYdR2VsuwPrkpqBWuUteLVjaTM89rnhbZrGAgz4-smE4B9r1VaGiH7P36gCkO3Pjj6kB9HPJsScQ_lH0_OYFgR5Q-Pn9TNODljN1coDi3nnvhhDUg8CKugYOn6QjCSStO7_eR-3_dxYtzf62oCM9gEfopkw7AFb74W-_4auqaEIYNDf7Nq023Ck960bBtQ9rUk--ILl3cpsnGlyITHny0y_oDaE3S0PoJpOCO5kUe3Assu5LuR5a1y9drIg8O9jUwSScQY7xeKeDO1PvorGNiFNHMoYuFJOyngLpBHjgF_yvIgnIkZM2Y",
+      "domain": "identity.qa.alncorp.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "apt.sid",
+      "value": "AP-WTSHNIJNTFRB-2-3-1778475286624-42932196",
+      "domain": ".alncorp.com",
+      "path": "/",
+      "expires": 1778477092,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "apt.uid",
+      "value": "AP-WTSHNIJNTFRB-2-3-1778475286625-47421797.0.2.52b10877-b1e9-4354-8b6e-33463a09dc10",
+      "domain": ".alncorp.com",
+      "path": "/",
+      "expires": 1810011286,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://edockets.qa.alncorp.com",
+      "localStorage": [
+        {
+          "name": "userLoggedIn",
+          "value": "true"
+        },
+        {
+          "name": "ng2Idle.main.idling",
+          "value": "false"
+        },
+        {
+          "name": "lastActiveDT_edockets.qa.alncorp.com",
+          "value": "1778475286206"
+        }
+      ]
+    },
+    {
+      "origin": "https://www.google.com",
+      "localStorage": [
+        {
+          "name": "rc::a",
+          "value": "bW5panFyMTFldGkyag=="
+        }
+      ]
+    }
+  ]
+}
