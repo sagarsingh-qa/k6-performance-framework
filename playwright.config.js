@@ -41,7 +41,9 @@ const envConfig = {
   }
 };
 
-const selectedEnv = envConfig[ENV];
+/** @type {keyof typeof envConfig} */
+const envKey = /** @type {keyof typeof envConfig} */ (ENV);
+const selectedEnv = envConfig[envKey];
 if (!selectedEnv) {
   throw new Error(`Invalid ENV value: '${ENV}'. Must be one of ${Object.keys(envConfig).join(', ')}`);
 }
