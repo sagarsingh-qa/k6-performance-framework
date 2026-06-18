@@ -1,29 +1,57 @@
-// K6-Performance/utils/auth.js
-// Minimal auth helper for k6 scripts using Playwright global-setup output (auth.json)
-import { readFileSync } from 'fs';
+// K6 auth helper: load tokens from auth.json and build headers
+// Note: k6 provides a global open() in init context; no import needed.
 
-// Loads tokens from auth.json (created by Playwright global-setup)
 export function loadAuthTokens() {
+  const candidatePaths = [];
   try {
-    const data = readFileSync('./auth.json', 'utf-8');
-    const json = JSON.parse(data);
-    return json;
-  } catch (e) {
-    throw new Error('Failed to load auth.json: ' + e.message);
+    // Resolve relative to this module to avoid open() cwd ambiguity in k6.
+    candidatePaths.push(import.meta.resolve('../../auth.json'));
+    candidatePaths.push(import.meta.resolve('../auth.json'));
+    candidatePaths.push(import.meta.resolve('./auth.json'));
+  } catch (_) {
+    // Ignore resolve failures and continue with plain relative fallbacks.
+  }
+  candidatePaths.push('../../auth.json');
+  candidatePaths.push('../auth.json');
+  candidatePaths.push('./auth.json');
+
+  try {
+    let parsed = null;
+    for (const p of candidatePaths) {
+      try {
+        const raw = open(p);
+        parsed = JSON.parse(raw);
+        break;
+      } catch (_) {
+        // Try next candidate path.
+      }
+    }
+
+    const { authorization, ['x-auth']: xauth } = parsed || {};
+    if (!authorization || !xauth) {
+      throw new Error('auth.json missing x-auth or authorization');
+    }
+    return { authorization, xauth };
+  } catch (err) {
+    // In k6, console.error is available
+    console.error(`Failed to read tokens from known auth.json paths: ${err.message}`);
+    return { authorization: null, xauth: null };
   }
 }
 
-// Builds default headers for API requests
-export function buildDefaultHeaders(tokens) {
-  if (!tokens || !tokens.accessToken) throw new Error('Missing accessToken in tokens');
-  return {
+export function buildDefaultHeaders({ authorization, xauth }) {
+  const headers = {
     'Content-Type': 'application/json',
-    'Authorization': `Bearer ${tokens.accessToken}`,
-    'x-auth': `Bearer ${tokens.accessToken}`,
   };
+  // Always include Bearer token for standard auth
+  headers['Authorization'] = `Bearer ${authorization}`;
+  // Include custom app tokens as required by APIs
+  headers['x-auth'] = `Bearer ${xauth}`;
+  return headers;
 }
 
-// Asserts that tokens are present and valid
 export function assertTokens(tokens) {
-  if (!tokens || !tokens.accessToken) throw new Error('No valid tokens found in auth.json');
+  if (!tokens.authorization || !tokens.xauth) {
+    throw new Error('Auth tokens not available; run global-setup to generate auth.json.');
+  }
 }

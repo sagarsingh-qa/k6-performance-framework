@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Environment & Secrets — NEVER commit these
+.env
+.env.local
+.env.qa
+.env.stage
+.env.prod
+.env.*.local
+
+# Auth tokens & browser session state
+auth.json
+storageState.json
+
+# Generated HTML reports
+K6-Performance/reports/
+
+# Logs & run artifacts
+logs/
+*.log
+smoke_exitcode.txt
+
+# Playwright artifacts
+playwright-report/
+test-results/
+*-error.png
+.last-run.json
+
+# IDE
+.vscode/*
+!.vscode/settings.json
+.DS_Store

@@ -114,8 +114,8 @@ export function createAutodocketScenariosWithTotal(totalVus = parseInt(__ENV.AUT
 // Builder to guarantee equal number of requests per endpoint using per-vu-iterations
 // Total requests per endpoint = vusPerEndpoint * iterationsPerVu
 export function createAutodocketScenariosFixedIterations(
-  iterationsPerVu = parseInt(__ENV.AUTODOCKET_ITERS_PER_VU || '10', 10),
-  vusPerEndpoint = parseInt(__ENV.AUTODOCKET_VUS || '2', 10),
+  iterationsPerVu = parseInt(__ENV.AUTODOCKET_ITERS_PER_VU || __ENV.ITERATIONS || '10', 10),
+  vusPerEndpoint = parseInt(__ENV.AUTODOCKET_VUS || __ENV.VUS || '2', 10),
   maxDuration = __ENV.AUTODOCKET_MAX_DURATION || '10m',
 ) {
   return {

@@ -3,6 +3,9 @@ const path = require('path');
 const nodemailer = require('nodemailer');
 require('dotenv').config(); // for EMAIL_USER & EMAIL_PASS
 
+console.log(process.env.EMAIL_USER);
+console.log(process.env.EMAIL_TO);
+
 class EmailReporter {
   constructor() {
     // Key: filename, Value: Array of {testId, status}
@@ -27,6 +30,15 @@ class EmailReporter {
   }
 
   async onEnd() {
+    const logoPath = path.resolve(__dirname, 'K6-Performance', 'MilanaLogoDark.png');
+
+    let logoDataUri = '';
+
+    if (fs.existsSync(logoPath)) {
+      const logoBuffer = fs.readFileSync(logoPath);
+      logoDataUri = `data:image/png;base64,${logoBuffer.toString('base64')}`;
+    }
+
     // Build HTML table for email body
     let tableRows = '';
     for (const [filename, arr] of this.fileTestCases.entries()) {
@@ -38,8 +50,22 @@ class EmailReporter {
       let failedDisplay = failed > 0 ? `<b style='color:red;'>${failed}</b>` : `${failed}`;
       tableRows += `<tr><td>${apiType}</td><td>${total}</td><td>${passed}</td><td>${failedDisplay}</td></tr>`;
     }
+    const brandedHeader = `
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap;">
+        ${logoDataUri
+          ? `<img src="${logoDataUri}" alt="Milana" style="width:170px;height:auto;display:block;" />`
+          : ''
+        }
+        <div>
+          <h2 style="margin:0;color:#5b21b6;">Milana API Automation Report</h2>
+          <div style="color:#6b7280;font-size:12px;margin-top:4px;">Case Management Platform | Playwright Execution Summary</div>
+        </div>
+      </div>
+    `;
+
     const htmlTable = `
-      <h2>Playwright Test Summary</h2>
+      ${brandedHeader}
+      <h3 style="margin:0 0 10px 0;">Playwright Test Summary</h3>
       <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse; font-family:Arial, sans-serif; font-size:13px;">
         <thead style="background:#f2f2f2;">
           <tr>
@@ -75,6 +101,16 @@ class EmailReporter {
 <title>Milana API Automation - Graph Summary</title>
 <style>body{font-family:Arial, sans-serif; margin:20px;} h2{margin-top:0;} .meta{color:#555;font-size:12px;margin-bottom:10px;} table{border-collapse:collapse;margin-top:20px;} th,td{border:1px solid #ccc;padding:6px 10px;font-size:12px;} th{background:#f7f7f7;} .fail{color:#c00;font-weight:bold;} .pass{color:#090;font-weight:bold;}</style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head><body>
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap;">
+  ${logoDataUri
+    ? `<img src="${logoDataUri}" alt="Milana" style="width:170px;height:auto;display:block;" />`
+    : ''
+  }
+  <div>
+    <h2 style="margin:0;color:#5b21b6;">Milana API Automation Report</h2>
+    <div style="color:#6b7280;font-size:12px;margin-top:4px;">Case Management Platform | Playwright Execution Summary</div>
+  </div>
+</div>
 <h2>Milana API Automation - Test Summary (Graph)</h2>
 <div class="meta">Generated: ${new Date().toISOString()}</div>
 <canvas id="summaryChart" height="120"></canvas>

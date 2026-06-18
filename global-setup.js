@@ -1,9 +1,9 @@
 // global-setup.js
 const { chromium } = require('@playwright/test');
 const fs = require('fs');
-const { testConnection } = require('./utils/auth/networkCheck');
-// Auth utilities relocated to utils/auth
-const { directLogin } = require('./utils/auth');
+const { testConnection } = require('./auth/networkCheck');
+// Auth utilities are located in ./auth
+const { directLogin } = require('./auth/index.js');
 
 async function runGlobalSetup(config) {
   // Launch browser with more explicit options for stability
@@ -80,10 +80,10 @@ async function runGlobalSetup(config) {
     await btn_login.click();
 
     console.log('Waiting for navigation...');
-    await page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 30000 });
-    await page.waitForLoadState('networkidle', { timeout: 30000 });
+    await page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 50000 });
+    await page.waitForLoadState('networkidle', { timeout: 50000 });
     console.log('Waiting for Recent Cases link...');
-    await lnk_recentcases.waitFor({ timeout: 30000 });
+    await lnk_recentcases.waitFor({ timeout: 50000 });
 
     console.log('Getting authentication tokens...');
     const tokens = await page.evaluate(() => ({

@@ -1,16 +1,23 @@
 // @ts-check
 const { defineConfig } = require('@playwright/test');
+const dotenv = require('dotenv');
 
 // Detect current environment (default: stage)
 const ENV = process.env.ENV || 'stage';
+
+dotenv.config({
+  path: `.env.${ENV}`
+});
 
 // Define env-specific values
 const envConfig = {
   qa: {
     baseURL: 'https://edockets.qa.alncorp.com/login',
     identityURL: "https://identity.qa.alncorp.com/Account/Login?mlp=true&client=eDockets&returnUrl=https%3A%2F%2Fedockets.qa.alncorp.com",
-    username: 'ppalle@alncorp.com',
-    password: 'P@ssw0rd',
+    // username: 'ppalle@alncorp.com',
+    // password: 'P@ssw0rd',
+    username: process.env.QA_USERNAME,
+    password: process.env.QA_PASSWORD,
     waitURL: 'https://edockets.qa.alncorp.com/case-management/cm',
     CMREADAPI: 'https://cmread.api.qa.alncorp.com/api/',
     CMWRITEAPI: 'https://cmwrite.api.qa.alncorp.com/api/',
@@ -20,8 +27,10 @@ const envConfig = {
   stage: {
     baseURL: 'https://edockets.stage.alncorp.com/login',
     identityURL: "https://identity.stage.alncorp.com/Account/Login?mlp=true&client=eDockets&returnUrl=https%3A%2F%2Fedockets.stage.alncorp.com",
-    username: 'ppalle@alncorp.com',
-    password: 'P@ssw0rdS',
+    // username: 'ppalle@alncorp.com',
+    // password: 'P@ssw0rdS',
+    username: process.env.STAGE_USERNAME,
+    password: process.env.STAGE_PASSWORD,
     waitURL: 'https://edockets.stage.alncorp.com/case-management/cm',
     CMREADAPI: 'https://cmread.api.stage.alncorp.com/api/',
     CMWRITEAPI: 'https://cmwrite.api.stage.alncorp.com/api/',
@@ -31,8 +40,10 @@ const envConfig = {
   prod: {
     baseURL: 'https://milana.stridyn.aderant.com/login',
     identityURL: "https://identity.alncorp.com/Account/Login?mlp=true&client=eDockets&returnUrl=https%3A%2F%2Fmilana.stridyn.aderant.com",
-    username: 'QAAutoTestUser01@aderant.com',
-    password: 'AdAdminQATest01$',
+    // username: 'QAAutoTestUser01@aderant.com',
+    // password: 'AdAdminQATest01$',
+    username: process.env.PROD_USERNAME,
+    password: process.env.PROD_PASSWORD,
     waitURL: 'https://alncloud.alncorp.com/case-management/cm',
     CMREADAPI: 'https://cmread.api.stage.alncorp.com/api/',
     CMWRITEAPI: 'https://cmwrite.api.stage.alncorp.com/api/',
@@ -71,7 +82,7 @@ module.exports = defineConfig({
   use: {
     //baseURL: selectedEnv.baseURL,
     storageState: 'storageState.json',
-    headless: false,
+    headless: process.env.HEADLESS !== 'false',
     browserName: 'chromium',
     screenshot: 'on',
     trace: 'retain-on-failure',
@@ -92,7 +103,6 @@ module.exports = defineConfig({
     {
       name: ENV.toUpperCase(),
       use: {
-        headless: false,
         baseURL: selectedEnv.baseURL,
         identityURL: selectedEnv.identityURL,
         username: selectedEnv.username,

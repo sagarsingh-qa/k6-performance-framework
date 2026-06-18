@@ -1,21 +1,11 @@
-// K6-friendly config for URLs and credentials, scoped under K6-Performance
-// Environment-aware credentials for Milana Data Export
-const qaDefaults = {
-  clientId: 'AF2E2A2E-564D-4798-8460-0E81F8BD76B1',
-  clientSecret: 'Yyc/PpcfqiTYSKWDTUj4O4DA5BvGSqgN',
-};
-const stageDefaults = {
-  clientId: '31DD03B9-1048-450E-A96F-DD244DE4113C',
-  clientSecret: '6iWhy6r1v98oI0axyUqnud0ClIrWGBjT',
-};
+const ENV = (__ENV.ENV || 'qa').toLowerCase();
+
 export const credentials = {
-  // Env vars override defaults; otherwise choose based on __ENV.ENV
-  clientId: __ENV.MILANA_CLIENT_ID || ((__ENV.ENV || 'qa').toLowerCase() === 'stage' ? stageDefaults.clientId : qaDefaults.clientId),
-  clientSecret: __ENV.MILANA_CLIENT_SECRET || ((__ENV.ENV || 'qa').toLowerCase() === 'stage' ? stageDefaults.clientSecret : qaDefaults.clientSecret),
+  clientId: __ENV.MILANA_CLIENT_ID || '',
+  clientSecret: __ENV.MILANA_CLIENT_SECRET || '',
 };
 
 // Environment-aware base URLs: choose stage or qa by __ENV.ENV, allow explicit overrides
-const ENV = (__ENV.ENV || 'qa').toLowerCase();
 const isStage = ENV === 'stage';
 const isProd = ENV === 'prod' || ENV === 'production';
 export const url = {
@@ -47,6 +37,13 @@ export const url = {
       : isStage
         ? 'https://api.stage.stridyn.aderant.com/milana-casemanagement-writeapi/api/'
         : 'https://api.qa.stridyn.aderant.com/milana-casemanagement-writeapi/api/'),
+  CaseManagementRead_baseURL:
+    __ENV.CASE_MGMT_READ_API_BASE ||
+    (isProd
+      ? 'https://api.stridyn.aderant.com/milana-casemanagement-readapi/api/'
+      : isStage
+        ? 'https://api.stage.stridyn.aderant.com/milana-casemanagement-readapi/api/'
+        : 'https://api.qa.stridyn.aderant.com/milana-casemanagement-readapi/api/'),
 };
 
 export const stageurls = {
@@ -85,4 +82,6 @@ export const endpoints = {
   Docket_SaveDocketInformation: 'Docket/SaveDocketInformation',
   // Case Management: Docket Save Events (bulk)
   CaseInformation_Docket_SaveEvent: 'Docket/SaveEvents',
+  // Case Management: Docket Events List
+  DocketEventsList:'Event/DocketEventsList'
 };
